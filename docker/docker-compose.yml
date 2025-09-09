@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  minecraft-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"
+    environment:
+      - EULA=true
+      - MEMORY=2G
+      - SERVER_PORT=25565
+    volumes:
+      - minecraft-data:/opt/minecraft/data
+      - ./server.properties:/opt/minecraft/server/server.properties:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:25565"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: Add a web-based admin panel
+  minecraft-admin:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-admin
+    ports:
+      - "8080:8080"
+    environment:
+      - EULA=true
+      - TYPE=SPIGOT
+      - VERSION=1.21.8
+      - MEMORY=1G
+    volumes:
+      - minecraft-data:/data
+    depends_on:
+      - minecraft-server
+    restart: unless-stopped
+    profiles:
+      - admin
+
+volumes:
+  minecraft-data:
+    driver: local

@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: minecraft-config
+  labels:
+    app: minecraft-server
+data:
+  server.properties: |
+    # Minecraft server configuration
+    server-port=25565
+    gamemode=survival
+    difficulty=easy
+    max-players=20
+    online-mode=true
+    white-list=false
+    motd=Minecraft Server on Kubernetes
+    pvp=true
+    allow-flight=false
+    level-name=world
+    level-type=minecraft:normal
+    enable-command-block=false
+    hardcore=false
+    enable-query=false
+    enable-rcon=false
+    rcon.port=25575
+    rcon.password=
+    query.port=25565
+    debug=false
+    spawn-protection=16
+    view-distance=10
+    simulation-distance=10
+    server-ip=
+    network-compression-threshold=256
+    max-world-size=29999984
+    function-permission-level=2
+    rate-limit=0
+    broadcast-rcon-to-ops=true
+    enable-jmx-monitoring=false
+    sync-chunk-writes=true
+    enable-status=true
+    entity-broadcast-range-percentage=100
+    player-idle-timeout=0
+    force-gamemode=false
+    log-ips=true
+    enforce-whitelist=false
+    op-permission-level=4
+    hide-online-players=false
+    resource-pack=
+    resource-pack-sha1=
+    resource-pack-prompt=
+    allow-nether=true
+    server-name=Unknown Server
+    spawn-npcs=true
+    spawn-animals=true
+    spawn-monsters=true
+    snooper-enabled=true
+    use-native-transport=true
+    max-tick-time=60000

@@ -1,0 +1,28 @@
+# Docker
+.dockerignore
+
+# Kubernetes
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+
+# World data (if any local testing)
+world/
+world_nether/
+world_the_end/
