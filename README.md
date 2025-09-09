@@ -10,7 +10,8 @@ A complete solution for running a Minecraft server in Docker containers and depl
 | Deploy K8s | `kubectl apply -f k8s/` | Deploy to Kubernetes |
 | Check Status | `kubectl get all` | View all resources |
 | View Logs | `kubectl logs -l app=minecraft-server -f` | Follow server logs |
-| Connect | `localhost:25565` | Via Minecraft CLient |
+| Connect | `localhost:25565` | Via Minecraft Client |
+| Stop Server | `kubectl delete deployment minecraft-server` | Graceful shutdown (saves world) |
 | Stop All | `kubectl delete all --all` | Stop all deployments |
 
 ## Architecture
@@ -120,6 +121,60 @@ docker-compose up --build
 **Step 3: Stop the server**
 ```bash
 docker-compose down
+```
+
+## Start and Stop Commands
+
+### Starting the Server
+
+**Kubernetes (Recommended):**
+```bash
+# Deploy to Kubernetes
+kubectl apply -f k8s/
+
+# Monitor startup
+kubectl logs -l app=minecraft-server -f
+```
+
+**Local Docker:**
+```bash
+cd docker
+docker build -t minecraft-server:latest .
+docker run -d -p 25565:25565 --name minecraft-server minecraft-server:latest
+```
+
+### Stopping the Server
+
+**Graceful Shutdown (Saves World Data):**
+```bash
+# Stop deployment gracefully - saves world data
+kubectl delete deployment minecraft-server
+
+# For local Docker
+docker stop minecraft-server
+```
+
+**Complete Cleanup:**
+```bash
+# Stop all Kubernetes resources
+kubectl delete all --all
+
+# For local Docker
+docker stop minecraft-server
+docker rm minecraft-server
+```
+
+### Checking Server Status
+
+```bash
+# Check if server is running
+kubectl get pods
+
+# View server logs
+kubectl logs -l app=minecraft-server -f
+
+# Check all resources
+kubectl get all
 ```
 
 ## Configuration

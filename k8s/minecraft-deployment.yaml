@@ -37,7 +37,7 @@ spec:
             cpu: "2000m"
         volumeMounts:
         - name: minecraft-data
-          mountPath: /opt/minecraft/data
+          mountPath: /opt/minecraft/server
         - name: server-config
           mountPath: /opt/minecraft/server/server.properties
           subPath: server.properties
