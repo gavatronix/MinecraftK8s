@@ -16,6 +16,7 @@ A complete solution for running a Minecraft server in Docker containers and depl
 
 ## Architecture
 
+- **Kubernetes Control Plane**: Hosted by Docker Desktop with Kubernetes enabled
 - **Docker Container**: Custom Minecraft server image based on OpenJDK 21
 - **Kubernetes Deployment**: Scalable deployment with health checks
 - **Persistent Storage**: PVC for world data persistence
@@ -41,10 +42,10 @@ MinecraftK8Project/
 
 ### Prerequisites
 
-- Docker Desktop (with Kubernetes enabled)
-- kubectl configured to access your cluster
-- Minecraft Client (Java Edition)
-- Note: Minecraft 1.21.8 requires Java 21 (OpenJDK 21)
+- **Docker Desktop** (with Kubernetes enabled) - hosts the Kubernetes control plane
+- **kubectl** configured to access your cluster
+- **Minecraft Client** (Java Edition)
+- **Note**: Minecraft 1.21.8 requires Java 21 (OpenJDK 21)
 
 ### Option 1: Local Development with Docker
 
@@ -75,6 +76,7 @@ docker rm minecraft-server
 ```bash
 kubectl cluster-info
 # Should show: Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+# This confirms Docker Desktop is hosting the Kubernetes control plane
 ```
 
 **Step 2: Build the Docker image**
@@ -378,6 +380,7 @@ kubectl cp deployment/minecraft-server:/tmp/world-backup.tar.gz ./world-backup.t
 
 - [Minecraft Server Properties](https://minecraft.fandom.com/wiki/Server.properties)
 - [Kubernetes Documentation](https://kubernetes.io/docs/)
+- [Docker Desktop Kubernetes](https://docs.docker.com/desktop/kubernetes/)
 - [Docker Best Practices](https://docs.docker.com/develop/dev-best-practices/)
 
 ## Contributing
